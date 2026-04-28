@@ -25,6 +25,11 @@ internal class EmployeeList
 
   public void List()
   {
+    if (Employees.Count() == 0)
+    {
+      Console.WriteLine("No employees to display.");
+      return;
+    }
     foreach (var employee in Employees)
     {
       employee.PrettyPrint();
