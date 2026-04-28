@@ -13,6 +13,7 @@ public class Program
 
     while (true) {
     EnumHelpers.PrintAsMenu<MenuOptions>();
+    Console.Write("Enter your choice: ");
     var choice = Console.ReadLine().ParseToEnum<MenuOptions>();
 
     switch (choice)
