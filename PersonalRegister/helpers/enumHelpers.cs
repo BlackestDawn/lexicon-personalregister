@@ -5,7 +5,7 @@ public static class EnumHelpers {
   {
     foreach (var value in Enum.GetValues<T>())
     {
-      var line = $"{Convert.ToInt32(value)}. {value}";
+      var line = $"{Convert.ToInt32(value)}. {value.ToString().Capitalize()}";
 
       if (extrainfo != null)
       {

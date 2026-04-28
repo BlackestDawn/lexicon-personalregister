@@ -4,5 +4,6 @@ enum MenuOptions
 {
   add,
   remove,
-  display
+  display,
+  quit
 }

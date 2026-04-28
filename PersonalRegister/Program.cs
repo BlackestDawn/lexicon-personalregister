@@ -8,10 +8,21 @@ public class Program
 {
   static void Main()
   {
+    var running = true;
+    while (running) {
     EnumHelpers.PrintAsMenu<MenuOptions>();
-    var input = Console.ReadLine();
-    var choice = input.ParseToEnum<MenuOptions>();
+    var choice = Console.ReadLine().ParseToEnum<MenuOptions>();
 
-    Console.WriteLine(choice);
+    switch (choice)
+      {
+        case MenuOptions.quit:
+          running = false;
+          break;
+        default:
+          Console.WriteLine(choice);
+          break;
+      }
+    }
+    Console.WriteLine("Shutting down");
   }
 }
