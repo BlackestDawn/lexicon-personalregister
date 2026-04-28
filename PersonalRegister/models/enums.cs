@@ -1,6 +1,6 @@
 namespace PersonalRegister.Models;
 
-enum ManuOptions
+enum MenuOptions
 {
   add,
   remove,
