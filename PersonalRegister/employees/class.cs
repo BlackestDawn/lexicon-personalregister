@@ -13,4 +13,9 @@ internal class Employee(string firstName, string lastName, int age, int salary)
     Console.WriteLine($"Age: {this.Age}");
     Console.WriteLine($"Salary: {this.Salary}");
   }
+
+  public string FullName()
+  {
+    return this.FirstName + " " + this.LastName;
+  }
 }

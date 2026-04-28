@@ -1,7 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using PersonalRegister.Models;
 using PersonalRegister.Helpers;
-using Microsoft.VisualBasic;
 using PersonalRegister.Employees;
 
 namespace PersonalRegister;
@@ -28,6 +27,9 @@ public class Program
         case MenuOptions.add:
           var newEmployee = NewEmployee();
           employees.Add(newEmployee);
+          break;
+        case MenuOptions.remove:
+          RemoveEmployee(employees);
           break;
         default:
           Console.WriteLine(choice);
@@ -57,5 +59,12 @@ public class Program
     var salary = Convert.ToInt32(Console.ReadLine());
 
     return new Employee(firstName, lastName, age, salary);
+  }
+
+  private static void RemoveEmployee(List<Employee> employees)
+  {
+    Console.Write("Enter name of employee to remove: ");
+    var name = Console.ReadLine();
+    employees.RemoveAll(e => e.FullName().ToLower().Contains(name.ToLower()));
   }
 }
