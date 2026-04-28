@@ -9,62 +9,31 @@ public class Program
 {
   static void Main()
   {
-    var employees = new List<Employee>();
-    var running = true;
+    var employees = new EmployeeList();
 
-    while (running) {
+    while (true) {
     EnumHelpers.PrintAsMenu<MenuOptions>();
+    Console.Write("Enter your choice: ");
     var choice = Console.ReadLine().ParseToEnum<MenuOptions>();
 
     switch (choice)
       {
         case MenuOptions.quit:
-          running = false;
-          break;
+          Console.WriteLine("Shutting down");
+          return;
         case MenuOptions.display:
-          DisplayEmployees(employees);
+          employees.List();
           break;
         case MenuOptions.add:
-          var newEmployee = NewEmployee();
-          employees.Add(newEmployee);
+          employees.Add();
           break;
         case MenuOptions.remove:
-          RemoveEmployee(employees);
+          employees.Remove();
           break;
         default:
           Console.WriteLine(choice);
           break;
       }
     }
-    Console.WriteLine("Shutting down");
-  }
-
-  private static void DisplayEmployees(List<Employee> employees)
-  {
-    foreach (var item in employees)
-    {
-      item.PrettyPrint();
-    }
-  }
-
-  private static Employee NewEmployee()
-  {
-    Console.Write("Enter their first name: ");
-    var firstName = Console.ReadLine() ?? "";
-    Console.Write("Enter their last name: ");
-    var lastName = Console.ReadLine() ?? "";
-    Console.Write("Enter their age: ");
-    var age = Convert.ToInt32(Console.ReadLine());
-    Console.Write("Enter their salary: ");
-    var salary = Convert.ToInt32(Console.ReadLine());
-
-    return new Employee(firstName, lastName, age, salary);
-  }
-
-  private static void RemoveEmployee(List<Employee> employees)
-  {
-    Console.Write("Enter name of employee to remove: ");
-    var name = Console.ReadLine();
-    employees.RemoveAll(e => e.FullName().ToLower().Contains(name.ToLower()));
   }
 }

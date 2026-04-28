@@ -14,6 +14,5 @@ public static class EnumHelpers {
 
       Console.WriteLine(line);
     }
-    Console.WriteLine();
   }
 }

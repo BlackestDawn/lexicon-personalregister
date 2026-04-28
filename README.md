@@ -4,13 +4,15 @@
 
 ### Uppgift 1
 
-För att klara minimum kraven: Employee
+För att klara minimum kraven: EmployeeList, Employee
 
-För att vara mer användar: Employee, Storage
+För att vara mer användar: EmployeeList, Employee, Storage
 
 ### Uppgift 2
 
-Employee: firstName, lastName, age, role, salary, PrettyPrint()
+EmployeeList: List<Employee>, Add(), Remove(), List()
+
+Employee: firstName, lastName, age, role, salary, PrettyPrint(), FullName()
 
 Storage: conf, initStorage(), fetchEmployeeNames(), createEmployee(), readEmployee(), updateEmployee(), deleteEmployee()
 
